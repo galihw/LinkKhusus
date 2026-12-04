@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Detail Data</title>
+	</head>
+	<body>
+		<h1>ID yang dibuka: <span id="hasil-id">-</span></h1>
+		<h1>Alamat yg bisa dikopi: <span id="Alamat-id">-</span></h1>
+
+		<script>
+			const params = new URLSearchParams(window.location.search);
+			const id = params.get("id");
+			document.getElementById("hasil-id").textContent = id || "Tidak ada";
+		</script>
+		<script>
+			function ResetSoal(){
+				var aa=[];
+				var aatostr='';
+				for(var i=0;i<10;i++){
+					aa[i]=Math.ceil(Math.random()*100);
+					if(i<9)	aatostr+=(''+aa[i]+'-');
+					else	aatostr+=(''+aa[i]);
+				}
+				Soal(aa);
+				const currentUrl = window.location.href;
+				document.getElementById("Alamat-id").textContent = currentUrl+'?id='+aatostr;
+			}
+			function Soal(arr){
+				console.log(arr);
+			}
+			function ConvertToArray(idd){
+				const arr = idd.split("-");
+				
+				for(var i=0;i<10;i++){
+					arr[i]=1*arr[i];
+				}
+				//console.log(hasil); 
+				Soal(arr)
+			}
+			if(!id){
+				ResetSoal()
+			}else {
+				ConvertToArray(id)
+			}
+		</script>
+	</body>
+</html>
