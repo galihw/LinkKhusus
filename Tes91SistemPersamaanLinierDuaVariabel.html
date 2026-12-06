@@ -259,11 +259,11 @@
 	<body>
 		<div class="delayed-box">
 			<button class="model" onclick="FuncHome()">Home</button>
-			<h2>ID yang dibuka: <span id="hasil-id">-</span></h2>
-			<h2>Alamat yg bisa dikopi: <span id="Alamat-id">-</span></h2>
+			<!--<h2>ID yang dibuka: <span id="hasil-id">-</span></h2>-->
+			<!--<h2>Alamat yg bisa dikopi: <span id="Alamat-id">-</span></h2>-->
 			<button id="btnbaru">Soal Baru</button>
 			<button id="btncopy">Copy Link</button>
-			<button id="btnshort">Short Link</button>
+			<!--<button id="btnshort">Short Link</button>-->
 			<h2 class="kotak-mengambang">Kelas 9 - Bab 1 : Sistem Persamaan Linier Dua Variabel</h2>
 			<a href="https://www.defantri.com/2022/01/pembahasan-aritmetika-sosial-matematika-smp.html">Sumber soal statis</a>
 			
@@ -1208,46 +1208,6 @@
 				});
 				
 				*/
-				document.getElementById('btnshort').addEventListener('click', () => {
-				  // 1. Ambil nilai terbaru dari input saat tombol diklik (sesuaikan 'idInputUrl' dengan ID input HTML Anda)
-				  //const inputEl = document.getElementById('idInputUrl'); 
-				  //const urlBaru = inputEl ? inputEl.value.trim() : '';
-
-				  if (!urlBaru) {
-					console.error('URL tidak boleh kosong');
-					return;
-				  }
-
-				  // 2. Buat nama fungsi callback unik untuk JSONP (bebas CORS)
-				  const callbackName = 'isgdCallback_' + Date.now();
-				  const script = document.createElement('script');
-
-				  // 3. Tangkap hasil respons dari server is.gd
-				  window[callbackName] = (data) => {
-					// Bersihkan tag script & fungsi sementara setelah selesai
-					delete window[callbackName];
-					document.body.removeChild(script);
-
-					if (data.shorturl) {
-					  console.log('Berhasil:', data.shorturl);
-					  // Tampilkan ke HTML Anda di sini, contoh:
-					  // document.getElementById('hasil').textContent = data.shorturl;
-					} else {
-					  console.error('Gagal dari server:', data.errormessage || 'URL tidak valid.');
-					}
-				  };
-
-				  // Tangani jika jaringan terputus atau gagal memuat script
-				  script.onerror = () => {
-					delete window[callbackName];
-					document.body.removeChild(script);
-					console.error('Gagal terhubung ke server is.gd (periksa koneksi internet).');
-				  };
-
-				  // 4. Sisipkan tag <script> untuk mengeksekusi request lintas-domain tanpa CORS
-				  script.src = `https://is.gd/create.php?format=json&callback=${callbackName}&url=${encodeURIComponent(urlBaru)}`;
-				  document.body.appendChild(script);
-				});
 				
 				
 			}
