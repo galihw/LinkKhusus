@@ -1177,7 +1177,6 @@
 						console.error('Error:', err);
 					}
 				});
-				*/
 				document.getElementById('btnshort').addEventListener('click', async () => {
 					// Pastikan variabel urlBaru sudah berisi URL yang valid (contoh: "https://google.com")
 					if (!urlBaru) {
@@ -1208,7 +1207,47 @@
 					}
 				});
 				
-				
+				*/
+				document.getElementById('btnshort').addEventListener('click', () => {
+				  // 1. Ambil nilai terbaru dari input saat tombol diklik (sesuaikan 'idInputUrl' dengan ID input HTML Anda)
+				  //const inputEl = document.getElementById('idInputUrl'); 
+				  //const urlBaru = inputEl ? inputEl.value.trim() : '';
+
+				  if (!urlBaru) {
+					console.error('URL tidak boleh kosong');
+					return;
+				  }
+
+				  // 2. Buat nama fungsi callback unik untuk JSONP (bebas CORS)
+				  const callbackName = 'isgdCallback_' + Date.now();
+				  const script = document.createElement('script');
+
+				  // 3. Tangkap hasil respons dari server is.gd
+				  window[callbackName] = (data) => {
+					// Bersihkan tag script & fungsi sementara setelah selesai
+					delete window[callbackName];
+					document.body.removeChild(script);
+
+					if (data.shorturl) {
+					  console.log('Berhasil:', data.shorturl);
+					  // Tampilkan ke HTML Anda di sini, contoh:
+					  // document.getElementById('hasil').textContent = data.shorturl;
+					} else {
+					  console.error('Gagal dari server:', data.errormessage || 'URL tidak valid.');
+					}
+				  };
+
+				  // Tangani jika jaringan terputus atau gagal memuat script
+				  script.onerror = () => {
+					delete window[callbackName];
+					document.body.removeChild(script);
+					console.error('Gagal terhubung ke server is.gd (periksa koneksi internet).');
+				  };
+
+				  // 4. Sisipkan tag <script> untuk mengeksekusi request lintas-domain tanpa CORS
+				  script.src = `https://is.gd/create.php?format=json&callback=${callbackName}&url=${encodeURIComponent(urlBaru)}`;
+				  document.body.appendChild(script);
+				});
 				
 				
 			}
