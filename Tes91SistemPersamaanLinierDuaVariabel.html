@@ -263,6 +263,7 @@
 			<h2>Alamat yg bisa dikopi: <span id="Alamat-id">-</span></h2>
 			<button id="btnbaru">Soal Baru</button>
 			<button id="btncopy">Copy Link</button>
+			<button id="btnshort">Short Link</button>
 			<h2 class="kotak-mengambang">Kelas 9 - Bab 1 : Sistem Persamaan Linier Dua Variabel</h2>
 			<a href="https://www.defantri.com/2022/01/pembahasan-aritmetika-sosial-matematika-smp.html">Sumber soal statis</a>
 			
@@ -1142,6 +1143,50 @@
 						console.error('Gagal menyalin:', err);
 					}
 				});
+				
+				document.getElementById('btnshort').addEventListener('click', async () => {
+					try {
+						// Mengirim request ke endpoint API n9.cl
+						const response = await fetch('https://n9.cl/api/short', {
+							method: 'POST',
+							headers: {
+								'Content-Type': 'application/json',
+								'Accept': 'application/json'
+							},
+							body: JSON.stringify({ url: urlBaru })
+						});
+
+						if (!response.ok) {
+							throw new Error(`HTTP Error: ${response.status}`);
+						}
+
+						const data = await response.json();
+
+						// n9.cl mengembalikan properti shorturl / url tergantung versi API
+						const shortUrl = data.shorturl || data.url || data.short;
+
+						if (shortUrl) {
+							//shortUrlLink.href = shortUrl;
+							//shortUrlLink.textContent = shortUrl;
+							//resultBox.style.display = 'flex';
+							console.log(shortUrl)
+						} else {
+							throw new Error(data.message || 'Gagal mendapatkan URL pendek dari server.');
+						}
+
+					} catch (err) {
+						console.error(err);
+						//errorMsg.innerHTML = 'Gagal memendekkan URL. Jika dibuka langsung dari file lokal (<code>file://</code>), browser mungkin memblokir request karena kebijakan <b>CORS</b> server n9.cl.';
+						//errorMsg.style.display = 'block';
+					} finally {
+						//submitBtn.disabled = false;
+						//submitBtn.textContent = 'Pendekkan URL';
+					}
+				});
+				
+				
+				
+				
 			}
 			
 
