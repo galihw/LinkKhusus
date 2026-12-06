@@ -1145,42 +1145,36 @@
 				});
 				
 				document.getElementById('btnshort').addEventListener('click', async () => {
+					// Pastikan variabel urlBaru sudah terisi sebelum baris ini
+					const targetUrl = 'https://n9.cl/api/short';
+					const proxyUrl = 'https://corsproxy.io/?' + encodeURIComponent(targetUrl);
+
 					try {
-						// Mengirim request ke endpoint API n9.cl
-						const response = await fetch('https://n9.cl/api/short', {
-							method: 'POST',
-							headers: {
-								'Content-Type': 'application/json',
-								'Accept': 'application/json'
-							},
-							body: JSON.stringify({ url: urlBaru })
+						const response = await fetch(proxyUrl, {
+						method: 'POST',
+						headers: {
+						'Content-Type': 'application/json',
+						'Accept': 'application/json'
+						},
+						body: JSON.stringify({ url: urlBaru })
 						});
 
 						if (!response.ok) {
-							throw new Error(`HTTP Error: ${response.status}`);
+						throw new Error(`HTTP Error: ${response.status}`);
 						}
 
 						const data = await response.json();
-
-						// n9.cl mengembalikan properti shorturl / url tergantung versi API
 						const shortUrl = data.shorturl || data.url || data.short;
 
 						if (shortUrl) {
-							//shortUrlLink.href = shortUrl;
-							//shortUrlLink.textContent = shortUrl;
-							//resultBox.style.display = 'flex';
-							console.log(shortUrl)
+						console.log('Berhasil:', shortUrl);
+						// Tampilkan ke elemen HTML Anda di sini
 						} else {
-							throw new Error(data.message || 'Gagal mendapatkan URL pendek dari server.');
+						throw new Error(data.message || 'Gagal mendapatkan URL pendek dari server.');
 						}
 
 					} catch (err) {
-						console.error(err);
-						//errorMsg.innerHTML = 'Gagal memendekkan URL. Jika dibuka langsung dari file lokal (<code>file://</code>), browser mungkin memblokir request karena kebijakan <b>CORS</b> server n9.cl.';
-						//errorMsg.style.display = 'block';
-					} finally {
-						//submitBtn.disabled = false;
-						//submitBtn.textContent = 'Pendekkan URL';
+						console.error('Error:', err);
 					}
 				});
 				
