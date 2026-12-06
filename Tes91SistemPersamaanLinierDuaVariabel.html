@@ -1041,7 +1041,8 @@
 			function fLihatSoal(){
 				var arr="";
 				const hash = window.location.hash.substring(1);
-				//console.log(hash)
+				const hash0 = window.location.href.split('#')[0];
+				
 				
 				if (hash) {
 					// Kembalikan ke bentuk teks asli
@@ -1089,6 +1090,11 @@
 					
 					setTimeout(fSimpanSoal, 1000);
 				}
+				
+				document.getElementById('btnbaru').addEventListener('click', () => {
+					window.location.href=hash0;
+					console.log(hash0)
+				});
 			}
 			function fSimpanSoal(){
 				var arr="";
@@ -1132,45 +1138,12 @@
 					try {
 						await navigator.clipboard.writeText(urlBaru);
 						console.log('Berhasil disalin tanpa popup!');
-						//copyShortLink(urlBaru);
 					} catch (err) {
 						console.error('Gagal menyalin:', err);
 					}
 				});
-				document.getElementById('btnbaru').addEventListener('click', () => {
-					window.parent.location.href=window.location;
-					
-				});
 			}
 			
-			async function copyShortLink(longUrl, pesanTambahan = "") {
-			try {
-				// 1. Memperpendek link menggunakan API TinyURL
-				const response = await fetch(`https://tinyurl.com{encodeURIComponent(longUrl)}`);
-
-				if (!response.ok) {
-					throw new Error("Gagal memperpendek link");
-				}
-
-				const shortUrl = await response.text(); // Hasilnya otomatis berawalan https://tinyurl.com...
-
-				// 2. Gabungkan dengan pesan (gunakan \n atau spasi agar link bisa diklik di WA)
-				const textToCopy = pesanTambahan 
-				? `${pesanTambahan}\n\n${shortUrl}` 
-				: shortUrl;
-
-				// 3. Salin ke clipboard
-				await navigator.clipboard.writeText(textToCopy);
-
-				alert("Link berhasil diperpendek dan disalin!");
-			} catch (error) {
-				console.error("Terjadi kesalahan:", error);
-
-				// Fallback: Jika API shrink gagal, tetap salin link aslinya
-				await navigator.clipboard.writeText(longUrl);
-					alert("Link asli disalin (gagal memperpendek).");
-				}
-			}
 
 			
 			function ResetKunci(){
