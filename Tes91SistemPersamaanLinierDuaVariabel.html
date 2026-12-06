@@ -263,13 +263,13 @@
 			<!--<h2>Alamat yg bisa dikopi: <span id="Alamat-id">-</span></h2>-->
 			<button id="btnbaru">Soal Baru</button>
 			<button id="btncopy">Copy Link</button>
-			<button id="btnshort">Short Link</button>
+			<!-- <button id="btnshort">Short Link</button> -->
 			<h2 class="kotak-mengambang">Kelas 9 - Bab 1 : Sistem Persamaan Linier Dua Variabel</h2>
 			<a href="https://www.defantri.com/2022/01/pembahasan-aritmetika-sosial-matematika-smp.html">Sumber soal statis</a>
 			
 			<script type="text/javascript" src="./Dir91.js"></script>
 			<script type="text/javascript" src="./Dir91hash.js"></script>
-			<script type="text/javascript" src="./cors-bypass.js"></script>
+			<!-- <script type="text/javascript" src="./cors-bypass.js"></script> -->
 			
 			<div id="Kumpul" class="kotak-utama">
 				<div class="kolom-kiri">
@@ -1179,7 +1179,7 @@
 					}
 				});
 				
-				*/
+				
 				document.getElementById('btnshort').addEventListener('click', async () => {
 					// Pastikan variabel urlBaru sudah berisi URL yang valid (contoh: "https://google.com")
 					if (!urlBaru) {
@@ -1193,7 +1193,7 @@
 						const endpoint = "https://is.gd/create.php";
 						const response = await puter.net.fetch(endpoint, {
 						  "headers": {
-							"accept": "*/*",
+							"accept": "application/json",
 							"content-type": "application/x-www-form-urlencoded",
 						  },
 						  "body": `url=${encodeURIComponent(urlBaru)}`,
@@ -1218,7 +1218,7 @@
 						console.error('Error:', err);
 					}
 				});
-				
+				*/
 				
 			}
 			
