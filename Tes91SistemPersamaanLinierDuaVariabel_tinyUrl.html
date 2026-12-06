@@ -1128,34 +1128,49 @@
 				const urlBaru = currentUrl+"#"+encodedId+"";
 				//document.getElementById("Alamat-id").textContent = urlBaru;
 				
-				document.getElementById('btncopy').addEventListener('click', async () => {
-					try {
-						// 1. Memperpendek link menggunakan API TinyURL
-						const response = await fetch(`https://tinyurl.com{encodeURIComponent(urlBaru)}`);
-
-						if (!response.ok) {
-							throw new Error("Gagal memperpendek link");
-						}
-
-						const shortUrl = await response.text(); // Hasilnya otomatis berawalan https://tinyurl.com...
-
-						// 2. Gabungkan dengan pesan (gunakan \n atau spasi agar link bisa diklik di WA)
-						const textToCopy = pesanTambahan 
-						? `${pesanTambahan}\n\n${shortUrl}` 
-						: shortUrl;
-
-						// 3. Salin ke clipboard
-						await navigator.clipboard.writeText(textToCopy);
-
-						alert("Link berhasil diperpendek dan disalin!");
-					} catch (error) {
-						console.error("Terjadi kesalahan:", error);
-
-						// Fallback: Jika API shrink gagal, tetap salin link aslinya
-						await navigator.clipboard.writeText(longUrl);
-						alert("Link asli disalin (gagal memperpendek).");
+				// Fungsi callback yang akan dipanggil otomatis oleh server v.gd
+				window.responVgd = function(data) {
+					if (data.shorturl) {
+						document.getElementById("Alamat-id").innerHTML = `Berhasil: <a href="${data.shorturl}" target="_blank">${data.shorturl}</a>`;
+					} else if (data.errormessage) {
+						document.getElementById("Alamat-id").style.color = 'red';
+						document.getElementById("Alamat-id").textContent = `Gagal: ${data.errormessage}`;
 					}
+				};
+
+				// Event listener pada tombol
+				document.getElementById('btncopy').addEventListener('click', function() {
+					const longUrl = urlBaru//.value.trim();
+
+					if (!longUrl) {
+						alert('Silakan masukkan URL terlebih dahulu!');
+						return;
+					}
+
+					// Reset tampilan & status loading
+					document.getElementById("Alamat-id").style.color = 'black';
+					document.getElementById("Alamat-id").textContent = 'Memproses...';
+
+					// Hapus script JSONP lama jika ada
+					const oldScript = document.getElementById('vgd-jsonp');
+					if (oldScript) oldScript.remove();
+
+					// Buat elemen script baru untuk memanggil API v.gd dengan format JSONP
+					const script = document.createElement('script');
+					script.id = 'vgd-jsonp';
+					script.src = `https://v.gd{encodeURIComponent(longUrl)}`;
+
+					// Tangani jika terjadi error jaringan
+					script.onerror = function() {
+						document.getElementById("Alamat-id").style.color = 'red';
+						document.getElementById("Alamat-id").textContent = 'Terjadi kesalahan jaringan saat menghubungi v.gd.';
+					};
+
+					document.body.appendChild(script);
 				});
+				
+				
+				
 				document.getElementById('btnbaru').addEventListener('click', () => {
 					window.parent.location.href=window.location;
 					
