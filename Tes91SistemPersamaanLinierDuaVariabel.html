@@ -1143,7 +1143,7 @@
 						console.error('Gagal menyalin:', err);
 					}
 				});
-				
+				/*
 				document.getElementById('btnshort').addEventListener('click', async () => {
 					// Pastikan variabel urlBaru sudah terisi sebelum baris ini
 					const targetUrl = 'https://n9.cl/api/short';
@@ -1151,26 +1151,56 @@
 
 					try {
 						const response = await fetch(proxyUrl, {
-						method: 'POST',
-						headers: {
-						'Content-Type': 'application/json',
-						'Accept': 'application/json'
-						},
-						body: JSON.stringify({ url: urlBaru })
+							method: 'POST',
+							headers: {
+								'Content-Type': 'application/json',
+								'Accept': 'application/json'
+							},
+							body: JSON.stringify({ url: urlBaru })
 						});
 
 						if (!response.ok) {
-						throw new Error(`HTTP Error: ${response.status}`);
+							throw new Error(`HTTP Error: ${response.status}`);
 						}
 
 						const data = await response.json();
 						const shortUrl = data.shorturl || data.url || data.short;
 
 						if (shortUrl) {
-						console.log('Berhasil:', shortUrl);
-						// Tampilkan ke elemen HTML Anda di sini
+							console.log('Berhasil:', shortUrl);
+							// Tampilkan ke elemen HTML Anda di sini
 						} else {
-						throw new Error(data.message || 'Gagal mendapatkan URL pendek dari server.');
+							throw new Error(data.message || 'Gagal mendapatkan URL pendek dari server.');
+						}
+
+					} catch (err) {
+						console.error('Error:', err);
+					}
+				});
+				*/
+				document.getElementById('btnshort').addEventListener('click', async () => {
+					// Pastikan variabel urlBaru sudah berisi URL yang valid (contoh: "https://google.com")
+					if (!urlBaru) {
+						console.error('URL tidak boleh kosong');
+						return;
+					}
+
+					try {
+						const endpoint = `https://is.gd/create.php?format=json&url=${encodeURIComponent(urlBaru)}`;
+						const response = await fetch(endpoint);
+
+						if (!response.ok) {
+							throw new Error(`HTTP Error: ${response.status}`);
+						}
+
+						const data = await response.json();
+
+						if (data.shorturl) {
+							console.log('Berhasil:', data.shorturl);
+							// Tampilkan ke HTML Anda di sini, contoh:
+							// document.getElementById('hasil').textContent = data.shorturl;
+						} else {
+							throw new Error(data.errormessage || 'Gagal memendekkan URL.');
 						}
 
 					} catch (err) {
